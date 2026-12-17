@@ -1,0 +1,61 @@
+<!doctype html><html lang="ar" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="ChaosForge: نموذج جامعي لاختبار القرارات تحت الضغط واستكشاف الأسواق."><meta name="theme-color" content="#0B0E14"><title>مختبر القرارات | ChaosForge</title><script>try{if(localStorage.getItem('cf-theme')==='light')document.documentElement.dataset.theme='light'}catch{}</script><link rel="stylesheet" href="site.css"><script src="site.js" defer></script><script src="stress.js" defer></script></head><body class="cf-page"><a class="skip" href="#main">انتقل إلى المحتوى</a><header class="site-header"><div class="cf-wrap header-layout"><a class="brand" href="index.html" dir="ltr"><span class="cf-mark" aria-hidden="true">ϟ</span><strong>ChaosForge</strong></a><nav aria-label="التنقل الرئيسي"><a href="index.html">الرئيسية</a><a href="lab.html" aria-current="page">مختبر القرارات</a><a href="markets.html">الأسواق والمؤشرات</a><a href="features.html">المميزات والمنهجية</a><a href="docs.html">التوثيق وحول المشروع</a></nav><button id="theme" type="button" class="btn btn-small" aria-label="تبديل الوضع" aria-pressed="false">☀ <span>نهاري</span></button></div></header><main id="main"><section class="sub-hero"><div class="cf-wrap stack"><span class="badge" dir="ltr">01 / DECISION LAB</span><h1 class="cf-h1">مختبر القرارات</h1><p class="cf-lead">اختبر قرارك قبل التنفيذ. غيّر التكلفة والعائد، أضف صدمات، وجرّب كيف تتحرك النتيجة عند ربطها بمرجع من السوق.</p></div></section><section aria-labelledby="cfs-title" class="cf-section" id="cf-stress">
+<div class="cf-wrap cfs-wrap">
+<h2 class="cf-h2" id="cfs-title">اختبار الصدمات</h2>
+<p class="cfs-lead">قرار واحد، أربع صدمات، ونتيجة بالأرقام. أدخل تكلفتك وعائدك المتوقعين، شغّل الصدمات التي تخيفك، وشاهد الحكم يتغيّر قبل أن توقّع.</p>
+<div>
+<span class="cfs-label" id="cfs-presets-label">ابدأ بسيناريو جاهز</span>
+<div aria-labelledby="cfs-presets-label" class="cfs-presets" role="group">
+<button aria-pressed="false" class="cfs-preset" data-preset="launch" type="button">إطلاق منتج</button>
+<button aria-pressed="false" class="cfs-preset" data-preset="branch" type="button">فتح فرع جديد</button>
+<button aria-pressed="false" class="cfs-preset" data-preset="ads" type="button">حملة إعلانات</button>
+<button aria-pressed="false" class="cfs-preset" data-preset="price" type="button">رفع الأسعار 25%</button>
+</div>
+</div>
+<div class="cfs-grid">
+<div class="cfs-panel">
+<div class="cfs-fields">
+<div>
+<label class="cfs-label" for="cfs-cost">التكلفة المتوقعة</label>
+<input autocomplete="off" class="cfs-input" dir="ltr" id="cfs-cost" inputmode="numeric" max="1000000000000" min="0" step="any" type="number" value="250000"/>
+</div>
+<div>
+<label class="cfs-label" for="cfs-revenue">العائد المتوقع</label>
+<input autocomplete="off" class="cfs-input" dir="ltr" id="cfs-revenue" inputmode="numeric" max="1000000000000" min="0" step="any" type="number" value="420000"/>
+</div>
+</div>
+<p class="cfs-hint">بالعملة التي تريدها — الحساب يعتمد على الأرقام والنِسَب فقط.</p>
+<div class="cfs-divider"></div>
+<span class="cfs-label" id="cfs-shocks-label">الصدمات</span>
+<div aria-labelledby="cfs-shocks-label" class="cfs-shocks" role="group">
+<button aria-pressed="false" class="cfs-shock" data-shock="sales" type="button"><span aria-hidden="true" class="cfs-box"></span><span>هبوط المبيعات 40%</span></button>
+<button aria-pressed="false" class="cfs-shock" data-shock="cost" type="button"><span aria-hidden="true" class="cfs-box"></span><span>ارتفاع التكلفة 30%</span></button>
+<button aria-pressed="false" class="cfs-shock" data-shock="delay" type="button"><span aria-hidden="true" class="cfs-box"></span><span>تأخير الإطلاق</span></button>
+<button aria-pressed="false" class="cfs-shock" data-shock="rival" type="button"><span aria-hidden="true" class="cfs-box"></span><span>دخول منافس بسعر أقل</span></button>
+</div>
+<div class="market-link" id="market-link"><h3 class="cf-h3">مرجع السوق</h3><label class="cfs-label" for="lab-asset">اختر مؤشراً أو سهماً</label><select id="lab-asset"><option value="">بدون مرجع</option></select><label class="cfs-label" for="lab-period">فترة المرجع</label><select disabled="" id="lab-period"><option value="day">يوم</option><option value="week">أسبوع</option><option selected="" value="month">شهر</option><option value="year">سنة</option></select><p aria-live="polite" class="cfs-hint" id="lab-impact">أضف مرجعاً لتقدير أثر تغيّر السوق على الإيراد.</p><label class="check-row"><input disabled="" id="lab-apply" type="checkbox"/> طبّق تغير المرجع على الإيراد في المحاكاة</label></div></div>
+<div class="cfs-panel">
+<div aria-live="polite" class="cfs-verdict" data-state="ok" id="cfs-verdict">
+<div class="cfs-verdict-top">
+<span class="cfs-verdict-label">الحكم</span>
+<strong class="cfs-verdict-text" id="cfs-verdict-text">نفّذ القرار</strong>
+</div>
+<p class="cfs-verdict-note" id="cfs-verdict-note">الهامش المتوقع 40% يترك مساحة للصدمات. النتيجة تبقى موجبة.</p>
+</div><p class="cfs-hint" id="lab-baseline"></p>
+<div class="cfs-stats">
+<div class="cfs-stat"><span>النتيجة المتوقعة</span><b class="is-ok" dir="ltr" id="cfs-profit">+170,000</b></div>
+<div class="cfs-stat"><span>الإيراد بعد الصدمات</span><b dir="ltr" id="cfs-revenue-out">420,000</b></div>
+<div class="cfs-stat"><span>التكلفة بعد الصدمات</span><b dir="ltr" id="cfs-cost-out">250,000</b></div>
+</div>
+<div class="cfs-worst">
+<span class="cfs-worst-label" id="cfs-worst-label">أسوأ سيناريو — خسارة صافية</span>
+<strong class="cfs-worst-value is-bad" dir="ltr" id="cfs-worst">180,970</strong>
+<p class="cfs-worst-note" id="cfs-worst-note">لو وقعت الصدمات الأربع معاً على نفس القرار.</p>
+</div>
+<button class="cfs-copy" id="cfs-copy" type="button">نسخ التقرير</button>
+<p aria-live="polite" class="cfs-demo" id="cfs-copy-status" role="status"></p>
+<textarea aria-label="نص التقرير" class="cfs-fallback" hidden="" id="cfs-report" readonly=""></textarea>
+</div>
+</div>
+<p class="cfs-demo">نموذج توضيحي: النِسَب افتراضية والحساب تقريبي، وليس نموذجاً مالياً حقيقياً. (الأرقام توضيحية)</p>
+</div>
+</section></main><footer class="cf-footer"><div class="cf-wrap footer-layout"><p>نموذج توضيحي للتحليل واختبار القرارات. لا يمثل توصية استثمارية أو مالية.</p><span class="cf-credit" dir="ltr">Made by Mahmoud Hisham</span></div></footer></body></html>
