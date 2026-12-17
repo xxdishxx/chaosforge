@@ -1,6 +1,6 @@
 'use strict';
-const CACHE = 'chaosforge-static-v1';
-const SHELL = ['./', './index.html', './lab.html', './markets.html', './features.html', './docs.html', './site.css', './site.js', './stress.js'];
+const CACHE = 'chaosforge-static-v2';
+const SHELL = ['./', './index.html', './lab.html', './markets.html', './features.html', './docs.html', './site.css', './site.js', './stress.js', './geist-sans.woff2', './geist-mono.woff2', './plex-Regular.woff2', './plex-Medium.woff2', './plex-Bold.woff2'];
 const knownPaths = new Set(SHELL.map(x=>new URL(x,self.registration.scope).pathname));
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('chaosforge-static-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));

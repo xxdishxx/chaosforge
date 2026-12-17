@@ -139,6 +139,17 @@
       var labels = activeLabels(active);
       var empty = cost <= 0 && revenue <= 0;
       var verdict = verdictOf(result, cost, revenue, labels);
+      var spread = Math.max(1, Math.abs(revenue-cost), Math.abs(result.profit), Math.abs(worst.profit));
+      [['base', revenue-cost], ['current', result.profit], ['worst', worst.profit]].forEach(function(item){
+        var bar = document.getElementById('bar-'+item[0]);
+        if (!bar) return;
+        var value=item[1], width=Math.abs(value)/spread*50;
+        bar.style.setProperty('--bar-width', width+'%');
+        bar.style.setProperty('--bar-left', (50-(value<0?width:0))+'%');
+        bar.dataset.sign = value<0?'negative':'positive';
+        document.getElementById('bar-'+item[0]+'-label').textContent = empty?'—':(value>0?'+':value<0?'−':'')+fmt(value);
+      });
+
 
       verdictEl.setAttribute('data-state', verdict.state);
       verdictText.textContent = verdict.title;

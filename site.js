@@ -86,7 +86,7 @@
       const isLight=document.documentElement.dataset.theme==='light';
       theme.textContent=isLight?'☾ ليلي':'☀ نهاري'; theme.setAttribute('aria-pressed',String(isLight));
       theme.setAttribute('aria-label',isLight?'تبديل إلى الوضع الليلي':'تبديل إلى الوضع النهاري');
-      document.querySelector('meta[name=theme-color]').content=isLight?'#f7f8fb':'#0B0E14';
+      document.querySelector('meta[name=theme-color]').content=isLight?'#fff':'#080808';
     };
     paint(); theme.addEventListener('click',()=>{
       const value=document.documentElement.dataset.theme==='light'?'dark':'light';
@@ -161,7 +161,7 @@
         return `<path class="grid" d="M${pad.l},${y}H${w-pad.r}"/><text class="svg-label" x="${pad.l-6}" y="${y+4}" text-anchor="end">${price(val)}</text>`;
       }).join('');
       vis.setAttribute('aria-label',`رسم أداء ${selected.name}${other?' مقارنةً بـ '+other.name:''} خلال فترة ${periods[period]}`);
-      vis.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#ff5a1f" stop-opacity=".28"/><stop offset="100%" stop-color="#ff5a1f" stop-opacity=".015"/></linearGradient></defs>${grids}<path fill="url(#area-fill)" d="${basePath} L${xx(base.length-1)},${bottom} H${pad.l} Z"/><path class="plot-line" d="${basePath}" fill="none" stroke-width="2.4" stroke-linejoin="round"/>${other?`<path class="compare-line" d="${secondPath}" fill="none" stroke-width="2.3" stroke-linejoin="round"/>`:''}<path class="chart-cursor" id="chart-cursor"/><circle id="chart-dot" r="4" class="plot-line" fill="var(--plot-bg)" stroke-width="2"/><text class="svg-label" x="${pad.l}" y="${h-8}" text-anchor="start">بداية الفترة</text><text class="svg-label" x="${w-pad.r}" y="${h-8}" text-anchor="end">نهاية الفترة</text></svg>`;
+      vis.innerHTML=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><defs><linearGradient id="area-fill" x1="0" x2="0" y1="0" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#9b7ffd" stop-opacity=".28"/><stop offset="100%" stop-color="#9b7ffd" stop-opacity=".015"/></linearGradient></defs>${grids}<path fill="url(#area-fill)" d="${basePath} L${xx(base.length-1)},${bottom} H${pad.l} Z"/><path class="plot-line" d="${basePath}" fill="none" stroke-width="2.4" stroke-linejoin="round"/>${other?`<path class="compare-line" d="${secondPath}" fill="none" stroke-width="2.3" stroke-linejoin="round"/>`:''}<path class="chart-cursor" id="chart-cursor"/><circle id="chart-dot" r="4" class="plot-line" fill="var(--plot-bg)" stroke-width="2"/><text class="svg-label" x="${pad.l}" y="${h-8}" text-anchor="start">بداية الفترة</text><text class="svg-label" x="${w-pad.r}" y="${h-8}" text-anchor="end">نهاية الفترة</text></svg>`;
       plot={base,second,other,xx,yy,bottom,pad,w};
       range.max=String(base.length-1);if(atEnd)range.value=range.max;
       readPoint();
@@ -171,7 +171,7 @@
       const x=xx(i);$('chart-cursor').setAttribute('d',`M${x},${pad.t}V${bottom}`);
       $('chart-dot').setAttribute('cx',x);$('chart-dot').setAttribute('cy',yy(base[i]));
       const out=$('chart-readout');
-      const one=bdi(`${selected.name}: ${price(base[i])}`);one.style.color='var(--accent-text)';
+      const one=bdi(`${selected.name}: ${price(base[i])}`);one.style.color='var(--purple)';
       const two=other?bdi(`${other.name}: ${price(second[i])}`):null;
       if(two){two.style.color='var(--chart-compare,#4f93ed)';out.replaceChildren(one,' · ',two);}
       else out.replaceChildren(one,' '+selected.unit);
